@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ЛР4: аудіо та відео плеєр"
+            android:textStyle="bold"
+            android:textSize="24sp" />
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/playerView"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="12dp"
+            app:use_controller="true"
+            app:show_buffering="when_playing" />
+
+        <RadioGroup
+            android:id="@+id/mediaTypeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+            <RadioButton
+                android:id="@+id/audioRadio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Аудіо"
+                android:checked="true" />
+            <RadioButton
+                android:id="@+id/videoRadio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Відео" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/openFileButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Файл" />
+            <Button
+                android:id="@+id/addUrlButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="URL" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/playButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Play" />
+            <Button android:id="@+id/pauseButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Pause" />
+            <Button android:id="@+id/stopButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Stop" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/previousButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Prev" />
+            <Button android:id="@+id/nextButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Next" />
+            <Button android:id="@+id/shuffleButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Shuffle" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/metadataText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="#EEEEEE"
+            android:text="Метадані файлу зʼявляться тут" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Плейлист"
+            android:textStyle="bold"
+            android:textSize="18sp" />
+
+        <ListView
+            android:id="@+id/playlistView"
+            android:layout_width="match_parent"
+            android:layout_height="260dp" />
+    </LinearLayout>
+</ScrollView>
